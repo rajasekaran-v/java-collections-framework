@@ -263,6 +263,21 @@ public class LinkedList<T> extends AbstractList<T> {
         tail = null;
         count = 0;
     }
+
+    @Override
+    public T remove(int index) {
+        checkIndexOrElseThrow(index);
+        if (index == 0) {
+            T removed = head.data;
+            head = unlink(head);
+            return removed;
+        } else {
+            Node<T> curr = getNodeAt(index-1);
+            T removed = curr.next.data;
+            curr.next = curr.next.next;
+            return removed;
+        }
+    }
     // ===========================================================================================//
 
     //==================== Search Operations ====================================================//
@@ -411,7 +426,7 @@ public class LinkedList<T> extends AbstractList<T> {
      *
      * @param data the element to insert at the front of the list
      */
-    private void linkFirst(T data) {
+    public void linkFirst(T data) {
         checkNullAllowed(data);
 
         Node<T> newNode = new Node<>(data);

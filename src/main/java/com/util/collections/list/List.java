@@ -261,6 +261,8 @@ public interface List<T> extends Collection<T> {
      */
     void clear();
 
+    T remove(int index);
+
     /**
      * Replaces the element at the specified position in this list with the given value.
      *
